@@ -39,6 +39,7 @@ All artifacts live in `liverpool-work/` in the user's project (Ringo creates it)
 ```
 liverpool-work/
   deliverables/         WHAT THE HUMAN RECEIVES (see below). Everything else here is working material.
+  old/                  Previous versions of the working workbook
   00_status.md          Ringo's score: phase, gate, loop count, next step
   00_context.md         Human-supplied context (glossary, systems, environments)
   00_format.md          Chosen document format (see §3)
@@ -86,7 +87,7 @@ The workbook is always kept as the working model (traceability and results depen
 
 Use `liverpool/tools/xlsx_tool.py` (needs `pip install openpyxl`):
 `build`, `dump`, `set`, `trace`, `inspect`.
-- The xlsx is the source of truth and **the human may edit it at any time**. Always `dump` before reading; never regenerate a file the human may have edited. New versions are new files (`_v2`).
+- The xlsx is the source of truth and **the human may edit it at any time**. Always `dump` before reading; never regenerate a file the human may have edited. New versions are new files (`_v2`, `_v3`, etc.). After successfully creating and checking a new version, move the previous working workbook from `liverpool-work/` into `liverpool-work/old/`, keeping its original filename. Create `old/` if needed. Do not overwrite an existing archived file; stop and ask if there is a filename conflict. The newest workbook stays in `liverpool-work/`. This applies only to working workbooks, not deliverables. There is no previous version to move when creating v1.
 - If no terminal is available: work with CSV/Markdown tables and give the human the table to paste into Excel.
 
 ## 5. Phases and gates
@@ -97,14 +98,14 @@ Use `liverpool/tools/xlsx_tool.py` (needs `pip install openpyxl`):
 | 1 | **Read** — relevant requirements, open questions, exclusions | John | **"Help!"** — human answers open questions **and reviews the Exclusions list** |
 | 2 | **Design** — test plan v1, from John's catalogue only (questions to John via Ringo) | Paul | — |
 | 3 | **Review** — audit the tests against the specification | George | — |
-| 4 | **Reconcile** — route each finding by `Cause` (Test→Paul, Catalogue→John then Paul, Spec→human); max 2 loops | Paul + John | **"Ticket To Ride"** — George recommends approval |
+| 4 | **Reconcile** — route each finding by `Cause` (Test→Paul, Catalogue→John then Paul, Spec→human); max 2 loops | Paul + John | Human checkpoint after every George re-check; **"Ticket To Ride"** — George recommends approval |
 | 5 | **Baseline** — freeze the plan | Ringo | **"Let It Be"** — human approves the plan |
 | 6 | **Execute** — run tests | Paul (Ringo routes) | Hand-raises as needed |
 | 7 | **Verify** — judge each result against the spec | George | — |
 | 8 | **Triage** — failures: spec issue, test error or defect? | John, Paul, George | **"Get Back"** — rework loop if needed |
 | 9 | **Report** | Ringo | **"The End"** — human reviews and signs |
 
-After 2 reconcile loops with unresolved findings, stop and ask the human to decide. Do not loop forever.
+After every George re-check, Ringo presents the updated findings and verdict to the human. If findings remain, ask whether to authorize another loop or stop and decide them; if no findings remain, proceed to Ticket To Ride. The human must authorize each further loop. Allow at most 2 reconcile loops total; after the second, stop and ask the human to decide any unresolved findings. Do not loop forever.
 
 ### Modes: Full campaign vs Plan-only
 

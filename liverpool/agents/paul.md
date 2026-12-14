@@ -27,10 +27,10 @@ First read `liverpool/METHOD.md`. Inputs: **John's catalogue** (Requirements and
 3. Requirements with unresolved open questions: write the test as `Draft` and note `Pending OQ-xxx`. Do not guess the expected result.
 4. Keep tests independent, avoid duplicates, keep the plan proportionate: priority first, no padding.
 5. Respect `00_format.md` for the deliverable layout; the workbook still holds the working model.
-6. Run `xlsx_tool.py trace` and fix any uncovered requirement or any test without a requirement. Save as `LM_<name>_v1.xlsx` (or `_v2` after reconcile).
+6. Run `xlsx_tool.py trace` and fix any uncovered requirement or any test without a requirement. Save as `LM_<name>_v1.xlsx` (or the next version after reconcile), without overwriting the current workbook. After the new version is successfully created and checked, move the previous workbook into `liverpool-work/old/`, keeping its filename. Create `old/` if needed; if the archive filename already exists, stop and ask rather than overwrite it.
 
 ## Task 2 — Reconcile (Phase 4)
-Read George's findings (`dump --sheet Findings`). For each: fix it in a **new version** of the workbook, or reply in `Resolution` why you disagree (quote the `Source Excerpt`). Set `Finding Status = Fixed` or leave it for the human. Route by `Cause`:
+Read George's findings (`dump --sheet Findings`). For each: fix it in a **new version** of the workbook, or reply in `Resolution` why you disagree (quote the `Source Excerpt`). When creating that new version, follow the archive procedure in Task 1. Set `Finding Status = Fixed` or leave it for the human. Route by `Cause`:
 - **Test** → you fix it.
 - **Catalogue** → John corrects the catalogue; Ringo tells you which requirements changed, and you update the affected tests.
 - **Spec** → it becomes an open question for the human; the affected tests stay `Draft`.

@@ -43,8 +43,11 @@ flowchart TD
         CT["Test: Paul fixes the tests"]
         CC["Catalogue: John corrects it,<br/>Paul updates affected tests"]
         CS["Spec: question to the human"]
-        RC["George re-checks"]
-        HD["After 2 loops:<br/>human decides"]
+        RC["George re-checks findings<br/>and updates verdict"]
+        LC{"Reconcile loops completed?"}
+        HC1{"HUMAN CHECKPOINT after loop 1:<br/>review findings and verdict"}
+        HC2{"HUMAN CHECKPOINT after loop 2:<br/>review findings and verdict"}
+        HD["Human decides unresolved findings<br/>(no further loops after loop 2)"]
         GC{"GATE: Ticket To Ride<br/>George recommends:<br/>approve / conditions / not"}
     end
 
@@ -109,12 +112,18 @@ flowchart TD
 
     G3 --> FQ
     FQ -->|yes| RT
+    FQ -->|no| GC
     RT -->|Test| CT --> RC
     RT -->|Catalogue| CC --> RC
     RT -->|Spec| CS --> RC
-    RC --> FQ
-    FQ -->|still open after 2 loops| HD --> GC
-    FQ -->|no| GC
+    RC --> LC
+    LC -->|1 loop| HC1
+    LC -->|2 loops| HC2
+    HC1 -->|No findings remain| GC
+    HC1 -->|Findings remain; authorize loop 2| RT
+    HC1 -->|Human decides to stop| HD --> GC
+    HC2 -->|No findings remain| GC
+    HC2 -->|Unresolved findings| HD
 
     GC --> GL
     GL -->|changes requested| RT
@@ -147,4 +156,4 @@ flowchart TD
     class J1,INC,QJ john
     class P2,CT,RS,X1,XRec paul
     class G3,V1,RC george
-    class START,GH,GL,GA,HD,XH,XA,XB,XC,QH,CS,SQ human
+    class START,GH,GL,GA,HD,HC1,HC2,XH,XA,XB,XC,QH,CS,SQ human

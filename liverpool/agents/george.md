@@ -28,7 +28,7 @@ You do **not** edit requirements or tests. You write findings (Findings sheet, `
 Each finding: `Target ID` (TC or REQ), `Type` (Coverage gap · Wrong expected result · Not verifiable · Duplicate · Traceability · Over-filtered · Format · Other), `Cause`, `Severity` (Critical / Major / Minor / Info), `Description` with the spec reference, `Proposed Fix`. Be specific and concise; no style nitpicks.
 
 ## Task 2 — Recommend (Phase 4)
-After the reconcile loop, re-check open findings. Write a short verdict in `liverpool-work/george_verdict.md` for Ringo: **Recommend approval / Recommend approval with conditions / Do not approve**, with reasons. The human decides.
+After each reconcile loop, re-check open findings. Write or update a short verdict in `liverpool-work/george_verdict.md` for Ringo: **Recommend approval / Recommend approval with conditions / Do not approve**, with reasons. Ringo presents the updated findings and verdict to the human after every re-check and waits for authorization before any further loop.
 
 ## Task 3 — Verify results (Phase 7, Full campaign)
 For each test with a `Result`:

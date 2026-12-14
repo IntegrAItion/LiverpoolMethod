@@ -94,6 +94,7 @@ Ringo creates this folder in **your project** when you start a campaign. It hold
 | `00_status.md` | Where the campaign is: phase, mode, version, next step for you. |
 | `00_context.md`, `00_format.md`, `00_capabilities.md` | Context you gave, the format chosen, and a log of what the agents can do. |
 | `LM_<name>_v<N>.xlsx` | The working workbook (six sheets). |
+| `old/` | Previous working workbook versions, kept under their original filenames. |
 | `evidence/`, `scripts/` | Screenshots, logs and outputs; scripts the agents wrote to run tests. |
 | `george_verdict.md`, `handraises.md`, `run_sheets.md`, `report.md` | George's recommendation, the log of hand-raises, run sheets (Plan-only), and the working copy of the report. |
 

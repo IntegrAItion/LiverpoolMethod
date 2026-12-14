@@ -1,0 +1,150 @@
+flowchart TD
+    classDef ringo fill:#FAEEDA,stroke:#854F0B,color:#412402
+    classDef john fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+    classDef paul fill:#E6F1FB,stroke:#185FA5,color:#042C53
+    classDef george fill:#EEEDFE,stroke:#534AB7,color:#26215C
+    classDef human fill:#FAECE7,stroke:#993C1D,color:#4A1B0C
+    classDef done fill:#EAF3DE,stroke:#3B6D11,color:#173404
+
+    START(["Human: Start a Liverpool campaign for the FDS"]):::human
+
+    subgraph S0["PHASE 0 - SOUNDCHECK"]
+        R0["RINGO asks 6 questions:<br/>FDS, document FORMAT, scope,<br/>context, environment, language"]
+        F{"Document format?"}
+        F1["No answer:<br/>default Excel workbook"]
+        F2["Described:<br/>follow the description"]
+        F3["Reference file:<br/>inspect, map fields,<br/>human confirms mapping"]
+        C0["Quick capability note<br/>00_capabilities.md"]
+        E{"System or environment<br/>to test against?"}
+        MF["Mode: FULL campaign"]
+        MP["Mode: PLAN-ONLY"]
+    end
+
+    subgraph S1["PHASE 1 - READ"]
+        J1["JOHN reads the FDS<br/>Requirements with full excerpts,<br/>Open Questions, Exclusions list"]
+        GH{"GATE: Help!<br/>Human answers questions<br/>and reviews Exclusions"}
+        INC["Items marked Include it:<br/>John adds them to the catalogue"]
+    end
+
+    subgraph S2["PHASE 2 - DESIGN"]
+        P2["PAUL designs tests<br/>from John's catalogue only"]
+        Q{"Detail missing<br/>in the catalogue?"}
+        QJ["Question to John via Ringo.<br/>John answers from the FDS<br/>and improves the catalogue"]
+        QH["FDS has no answer:<br/>question goes to the human"]
+    end
+
+    subgraph S3["PHASE 3 - REVIEW"]
+        G3["GEORGE audits the tests against the FDS<br/>1 reads FDS first, own coverage list<br/>2 spec to tests: completeness<br/>3 tests to spec: correctness<br/>4 checks Exclusions<br/>5 gives each finding a Cause"]
+        FQ{"Open findings?"}
+    end
+
+    subgraph S4["PHASE 4 - RECONCILE (max 2 loops)"]
+        RT{"Route by Cause"}
+        CT["Test: Paul fixes the tests"]
+        CC["Catalogue: John corrects it,<br/>Paul updates affected tests"]
+        CS["Spec: question to the human"]
+        RC["George re-checks"]
+        HD["After 2 loops:<br/>human decides"]
+        GC{"GATE: Ticket To Ride<br/>George recommends:<br/>approve / conditions / not"}
+    end
+
+    subgraph S5["PHASE 5 - BASELINE"]
+        GL{"GATE: Let It Be<br/>Human approves the plan<br/>Test_Plan to deliverables/"}
+        MS{"Mode?"}
+    end
+
+    RS["PAUL writes run_sheets.md<br/>Nothing is executed"]
+
+    subgraph S6["PHASE 6 - EXECUTE (Full campaign)"]
+        X1["PAUL executes each test:<br/>works out what it needs,<br/>checks the tools he really has,<br/>tries files, terminal, scripts"]
+        XQ{"Real need he<br/>cannot meet?"}
+        XR["RINGO raises a hand:<br/>what I tried, what I need, options"]
+        XH{"Human chooses"}
+        XA["A: adds tool or access"]
+        XB["B: Guided - human runs the run sheet,<br/>sends result and evidence"]
+        XC["C: Skip"]
+        XN["Recorded Blocked or Not run,<br/>never as Pass"]
+        XRec["PAUL records observed result,<br/>Result and evidence"]
+    end
+
+    subgraph S7["PHASE 7 - VERIFY"]
+        V1["GEORGE verifies each result:<br/>re-derives the expected result<br/>from the FDS, checks the evidence"]
+        VQ{"Verification"}
+        FA{"Result is Fail?"}
+    end
+
+    subgraph S8["PHASE 8 - TRIAGE"]
+        TR["JOHN + PAUL + GEORGE:<br/>spec issue, test error<br/>or system defect?"]
+        TRQ{"Classification"}
+        GB["GATE: Get Back<br/>Test fixed via a finding,<br/>then re-run"]
+        SQ["Spec issue:<br/>question to the human"]
+    end
+
+    subgraph S9["PHASE 9 - REPORT"]
+        REP["RINGO writes the report<br/>numbers from the workbook,<br/>Blocked and Disputed stated,<br/>Test_Execution, Report and evidence<br/>to deliverables/"]
+        GA{"GATE: The End<br/>Human reviews and signs"}
+    end
+
+    FIN(["Done: approved plan, evidence, signed report"]):::done
+
+    START --> R0 --> F
+    F -->|none| F1 --> C0
+    F -->|described| F2 --> C0
+    F -->|file| F3 --> C0
+    C0 --> E
+    E -->|yes| MF
+    E -->|no| MP
+    MF --> J1
+    MP --> J1
+
+    J1 --> GH
+    GH -->|Include it| INC --> P2
+    GH -->|confirmed| P2
+
+    P2 --> Q
+    Q -->|yes| QJ
+    QJ -->|answered| P2
+    QJ -->|FDS silent| QH --> P2
+    Q -->|no| G3
+
+    G3 --> FQ
+    FQ -->|yes| RT
+    RT -->|Test| CT --> RC
+    RT -->|Catalogue| CC --> RC
+    RT -->|Spec| CS --> RC
+    RC --> FQ
+    FQ -->|still open after 2 loops| HD --> GC
+    FQ -->|no| GC
+
+    GC --> GL
+    GL -->|changes requested| RT
+    GL -->|approved| MS
+    MS -->|PLAN-ONLY| RS --> REP
+    MS -->|FULL| X1
+
+    X1 --> XQ
+    XQ -->|no| XRec
+    XQ -->|yes| XR --> XH
+    XH -->|A| XA --> X1
+    XH -->|B| XB --> XRec
+    XH -->|C| XC --> XN --> V1
+    XRec --> V1
+
+    V1 --> VQ
+    VQ -->|Disputed| X1
+    VQ -->|Confirmed| FA
+    FA -->|no| REP
+    FA -->|yes| TR
+
+    TR --> TRQ
+    TRQ -->|system defect| REP
+    TRQ -->|test error| GB --> X1
+    TRQ -->|spec issue| SQ --> REP
+
+    REP --> GA --> FIN
+
+    class R0,F,C0,E,MF,MP,XR,REP,MS,GC ringo
+    class J1,INC,QJ john
+    class P2,CT,RS,X1,XRec paul
+    class G3,V1,RC george
+    class START,GH,GL,GA,HD,XH,XA,XB,XC,QH,CS,SQ human

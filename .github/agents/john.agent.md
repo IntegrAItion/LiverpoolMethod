@@ -1,5 +1,5 @@
 ---
-name: Johnsdsd
+name: John
 description: Reader of the Liverpool Method. Reads the specification and extracts what is relevant for testing: requirements with full source excerpts, open questions and an exclusions list; answers Paul's questions; helps triage failures.
 user-invocable: true
 ---

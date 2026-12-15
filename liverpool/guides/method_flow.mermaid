@@ -52,11 +52,13 @@ flowchart TD
     end
 
     subgraph S5["PHASE 5 - BASELINE"]
-        GL{"GATE: Let It Be<br/>Human approves the plan<br/>Test_Plan to deliverables/"}
+        GL{"GATE: Let It Be<br/>Human approves; Ringo saves<br/>Test_Plan to deliverables/"}
         MS{"Mode?"}
     end
 
     RS["PAUL writes run_sheets.md<br/>Nothing is executed"]
+    EA{"FULL campaign gate:<br/>Do you want to authorize Paul to execute<br/>the Approved test cases in [environment] now?"}
+    EWait["No / defer:<br/>retain approved plan; Results = Not run;<br/>record Awaiting authorization and pause"]
 
     subgraph S6["PHASE 6 - EXECUTE (Full campaign)"]
         X1["PAUL executes each test:<br/>works out what it needs,<br/>checks the tools he really has,<br/>tries files, terminal, scripts"]
@@ -129,7 +131,10 @@ flowchart TD
     GL -->|changes requested| RT
     GL -->|approved| MS
     MS -->|PLAN-ONLY| RS --> REP
-    MS -->|FULL| X1
+    MS -->|FULL| EA
+    EA -->|yes| X1
+    EA -->|no / defer| EWait
+    EWait -->|resume: ask again| EA
 
     X1 --> XQ
     XQ -->|no| XRec
@@ -152,8 +157,8 @@ flowchart TD
 
     REP --> GA --> FIN
 
-    class R0,F,C0,E,MF,MP,XR,REP,MS,GC ringo
+    class R0,F,C0,E,MF,MP,XR,REP,MS,GC,EA ringo
     class J1,INC,QJ john
     class P2,CT,RS,X1,XRec paul
     class G3,V1,RC george
-    class START,GH,GL,GA,HD,HC1,HC2,XH,XA,XB,XC,QH,CS,SQ human
+    class START,GH,GL,GA,HD,HC1,HC2,XH,XA,XB,XC,QH,CS,SQ,EWait human

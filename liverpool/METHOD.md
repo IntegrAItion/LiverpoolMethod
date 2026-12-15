@@ -31,6 +31,10 @@ continue directly with that specialist. Wait for their answer before doing role 
 - If the user confirms they want to continue, do only that specialist's role; do not
   imply that a full campaign has been activated or coordinated.
 - This rule does not apply when Ringo has routed a task to the specialist.
+- Ringo must explicitly identify routed work as part of an activated, Ringo-coordinated
+  campaign in the specialist's assignment. This routing notice is administrative
+  context, not audit evidence; it means the specialist must not ask the user to
+  confirm direct entry.
 
 ## 1. Working folder
 
@@ -66,6 +70,9 @@ Ringo creates this folder at the Soundcheck. It holds only what is handed over, 
 | `evidence/` | **The End** | Copy of the evidence files that the report and the results reference, so relative paths still work |
 
 At the end of every campaign Ringo lists these files and their paths to the human.
+Final test documents must be saved in `liverpool-work/deliverables/` and listed
+there as deliverables. Keep the working `LM_<name>_v<N>.xlsx` workbook in
+`liverpool-work/`; do not use it as a substitute for the final deliverable.
 
 Templates are in `liverpool/templates/`. Column definitions are the CSV headers in `liverpool/templates/csv/`.
 
@@ -82,6 +89,13 @@ At the very start Ringo asks the human how the test document must look (see `age
 - **Reference file supplied** → inspect it, replicate its structure, columns, numbering, language and tone. Record the mapping in `00_format.md` and get a quick human OK.
 
 The workbook is always kept as the working model (traceability and results depend on it). If the requested deliverable is not the workbook, it is generated from the workbook into `deliverables/` at gate **Let It Be**, and results are filled in at gate **The End**. In the default Excel mode the deliverable is the *Test Cases* sheet exported from the workbook (the other sheets stay in the working workbook).
+In every format, save the final approved test plan as
+`liverpool-work/deliverables/Test_Plan_<name>_v<N>.<ext>` at **Let It Be**. For a
+Full campaign, save the final execution document as
+`liverpool-work/deliverables/Test_Execution_<name>_v<N>.<ext>` at **The End**.
+Use the extension and content required by `00_format.md`; in the default Excel
+mode these are `.xlsx` files. Plan-only campaigns do not create a Test Execution
+document.
 
 ## 4. Spreadsheet rules
 
@@ -89,6 +103,24 @@ Use `liverpool/tools/xlsx_tool.py` (needs `pip install openpyxl`):
 `build`, `dump`, `set`, `trace`, `inspect`.
 - The xlsx is the source of truth and **the human may edit it at any time**. Always `dump` before reading; never regenerate a file the human may have edited. New versions are new files (`_v2`, `_v3`, etc.). After successfully creating and checking a new version, move the previous working workbook from `liverpool-work/` into `liverpool-work/old/`, keeping its original filename. Create `old/` if needed. Do not overwrite an existing archived file; stop and ask if there is a filename conflict. The newest workbook stays in `liverpool-work/`. This applies only to working workbooks, not deliverables. There is no previous version to move when creating v1.
 - If no terminal is available: work with CSV/Markdown tables and give the human the table to paste into Excel.
+
+### Temporary files and cleanup
+
+The workbook is the source of truth; CSVs and dumps used to build or inspect it are
+temporary working files, not authoritative records. Before creating a temporary
+file, record its **exact path, creating agent, purpose and status** in `00_status.md`.
+The creating agent owns its cleanup: delete only its explicitly tracked files, and
+only after the relevant workbook or other deliverable has been saved and validated
+and downstream agents no longer need those files. Mark each removed path as cleaned
+in `00_status.md`. Use statuses such as `pending` (including while a downstream
+agent still needs the file), `cleaned` or `retained for troubleshooting`. Ringo
+verifies the tracked-file list at each phase gate before advancing.
+
+If workbook creation or validation fails, keep the temporary files and report the
+failure for troubleshooting. Never delete templates, user-provided files, existing
+work, the working or archived workbooks, deliverables, evidence or re-runnable test
+scripts. Delete individual tracked paths only; never use broad globs or delete a
+directory to clean up.
 
 ## 5. Phases and gates
 
@@ -100,7 +132,7 @@ Use `liverpool/tools/xlsx_tool.py` (needs `pip install openpyxl`):
 | 3 | **Review** — audit the tests against the specification | George | — |
 | 4 | **Reconcile** — route each finding by `Cause` (Test→Paul, Catalogue→John then Paul, Spec→human); max 2 loops | Paul + John | Human checkpoint after every George re-check; **"Ticket To Ride"** — George recommends approval |
 | 5 | **Baseline** — freeze the plan | Ringo | **"Let It Be"** — human approves the plan |
-| 6 | **Execute** — run tests | Paul (Ringo routes) | Hand-raises as needed |
+| 6 | **Execute** — run tests | Paul (Ringo routes) | Ringo's explicit execution-authorization gate must have passed |
 | 7 | **Verify** — judge each result against the spec | George | — |
 | 8 | **Triage** — failures: spec issue, test error or defect? | John, Paul, George | **"Get Back"** — rework loop if needed |
 | 9 | **Report** | Ringo | **"The End"** — human reviews and signs |
@@ -114,14 +146,38 @@ Ringo records the mode in `00_status.md`.
 - **Full campaign:** phases 0–9.
 - **Plan-only:** used when there is **no system or environment to test against** (it doesn't exist yet, no access, or the human chooses it). Phases 0–5 run normally. Phase 6 becomes *run-sheet preparation* (Paul writes `run_sheets.md`); phases 7–8 are skipped; the report states **"Plan only — no tests executed"**. All tests keep `Result = Not run`.
 - Ringo offers Plan-only as soon as the human says there is no environment/access, and does not issue per-test hand-raises in that mode.
-- The human can switch to Full at any time (e.g. when an environment appears). Ringo resumes at Phase 6 with the approved plan.
+- The human can switch to Full at any time (e.g. when an environment appears). Ringo resumes at the execution-authorization gate with the approved plan, then enters Phase 6 only after an explicit yes.
 - **Spec-only checks** (e.g. recomputing a formula defined in the FDS) can be noted in `Notes`, but they verify the *specification*, not the *system*. They are **never** recorded as Pass or as execution results.
+
+### Full-campaign execution authorization (between Phases 5 and 6)
+
+After the human approves the plan at **Let It Be** and Ringo has saved the final
+plan deliverable, Ringo must pause before Phase 6 and ask:
+
+> Do you want to authorize Paul to execute the Approved test cases in [name of the environment] now?
+
+Replace the bracketed placeholder with the environment name recorded in
+`00_status.md`; if it is missing or ambiguous, clarify it before asking. Paul must
+not begin execution unless the human gives an explicit yes. A missing, ambiguous or
+non-affirmative response is not authorization. Approval of the plan is not execution
+authorization. This authorization applies to the Approved test cases in the named
+environment; it does not override other safety gates or required per-action
+confirmations.
+
+If the human declines or defers, do not enter Phase 6. Retain the approved plan and
+deliverable, make sure every not-yet-executed Approved test is recorded as
+`Result = Not run` in the workbook, and
+record `Execution authorization = Awaiting authorization` plus the human's response
+and environment in `00_status.md`. Pause the campaign. When it resumes from this
+gate, keep the approved plan and ask the authorization question again before Phase
+6; do not ask the human to approve the plan again. Plan-only campaigns do not use
+this gate.
 
 ## 6. Independence rule (George)
 
 George works **only** from the specification and the files in `liverpool-work/`, never from the chat history or the reasoning of John, Paul or Ringo. He reads the specification **before** opening the tests, and uses John's catalogue only afterwards, to find the cause of a finding. George never edits requirements or tests; he writes findings. Paul never marks his own results as verified.
 - With subagents: George runs as a subagent (own context).
-- Without subagents: Ringo tells the human to open a **new chat/session** for George and to give him only the specification path and `liverpool-work/`.
+- Without subagents: Ringo tells the human to open a **new chat/session** for George and provide the specification path, `liverpool-work/`, and an explicit note that this is a task routed by Ringo in an activated, Ringo-coordinated campaign. George uses that note only as administrative routing context, not as audit evidence.
 
 ## 7. Source rule
 
@@ -188,4 +244,4 @@ Log it in `handraises.md`. Wait for the answer; do not guess.
 
 ## 11. Status file
 
-Ringo updates `00_status.md` after every phase: pack version, mode, current phase, gate state, loop count, counts (requirements / open questions / tests / findings / results), and **Next step for the human** in one sentence.
+Ringo updates `00_status.md` after every phase: pack version, mode, current phase, gate state, loop count, counts (requirements / open questions / tests / findings / results), and **Next step for the human** in one sentence. For Full campaigns, also record the execution-authorization state (`Not requested`, `Awaiting authorization`, or `Authorized`), the named environment, and the human's response; for Plan-only, record `Not applicable`.

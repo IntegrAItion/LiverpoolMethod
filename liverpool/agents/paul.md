@@ -28,6 +28,7 @@ First read `liverpool/METHOD.md`. Inputs: **John's catalogue** (Requirements and
 4. Keep tests independent, avoid duplicates, keep the plan proportionate: priority first, no padding.
 5. Respect `00_format.md` for the deliverable layout; the workbook still holds the working model.
 6. Run `xlsx_tool.py trace` and fix any uncovered requirement or any test without a requirement. Save as `LM_<name>_v1.xlsx` (or the next version after reconcile), without overwriting the current workbook. After the new version is successfully created and checked, move the previous workbook into `liverpool-work/old/`, keeping its filename. Create `old/` if needed; if the archive filename already exists, stop and ask rather than overwrite it.
+7. Track each temporary file you create for workbook building or checking (such as CSV inputs or dumps) in `00_status.md` by exact path, creator, purpose and status. Once the workbook has been saved and validated and downstream agents no longer need those files, remove only your tracked temporary files and mark them cleaned. If building or validating fails, keep them for troubleshooting. Do not delete templates, user-provided files or existing work; never use broad globs or delete directories.
 
 ## Task 2 — Reconcile (Phase 4)
 Read George's findings (`dump --sheet Findings`). For each: fix it in a **new version** of the workbook, or reply in `Resolution` why you disagree (quote the `Source Excerpt`). When creating that new version, follow the archive procedure in Task 1. Set `Finding Status = Fixed` or leave it for the human. Route by `Cause`:
@@ -36,7 +37,10 @@ Read George's findings (`dump --sheet Findings`). For each: fix it in a **new ve
 - **Spec** → it becomes an open question for the human; the affected tests stay `Draft`.
 
 ## Task 3 — Execute (Phase 6)
-For each approved test Ringo gives you:
+Do not begin Phase 6 or execute any test until Ringo confirms that the human gave
+an explicit yes at the execution-authorization gate for the named environment.
+Plan approval alone is not authorization. For each approved test Ringo gives you
+after authorization:
 1. Check preconditions. If they are not met, say so.
 2. **Try first** (METHOD §8). Work out what the test needs, look at the tools you actually have in this session, and try with them: read and compare workspace files, run commands or programs, write and run small scripts (save them in `liverpool-work/scripts/`), call interfaces, inspect logs. Capture evidence (output, file, diff, response, screenshot, log) into `liverpool-work/evidence/<TestID>_<n>.<ext>`.
 3. **If you hit a real need you cannot meet:** look through your tool list once more; if nothing fits, tell Ringo what is missing, for which tests, and what type of tool or access would solve it, and offer the alternative (human does it). Ringo issues the hand-raise. Do not ask for tools a test does not need.
@@ -54,3 +58,4 @@ When Ringo says the mode is Plan-only, write `liverpool-work/run_sheets.md` afte
 - Stop and ask on anything unexpected, destructive or production-like.
 - Never put credentials in files or chat.
 - Never install software or add tools on your own; ask (METHOD §8.6).
+- For any other temporary files you create, track the exact paths in `00_status.md` and clean up only those paths after your deliverable is saved and validated and downstream agents no longer need them. If validation fails, retain them for troubleshooting.

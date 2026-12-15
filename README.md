@@ -28,12 +28,13 @@ See `ABOUT.md` for what this is and why it is built this way, and `FILES.md` for
 1. In Copilot Chat (Agent mode) choose the agent **Ringo**.
 2. Say: *"Start a Liverpool campaign for docs/FDS_xxx.pdf"*.
 3. Ringo asks first: spec, **document format** (default Excel, or describe it, or share a reference file), scope, context, environment.
-4. Follow the gates: **Help!** (answer open questions and review what John excluded) → **Ticket To Ride** (plan reviewed) → **Let It Be** (you approve the plan) → execution (the agents try first; they raise a hand only when something is really missing) → **The End** (you review/sign the report).
+4. Follow the gates: **Help!** (answer open questions and review what John excluded) → **Ticket To Ride** (plan reviewed) → **Let It Be** (you approve the plan). In Full campaigns, Ringo saves the plan deliverable and asks for explicit execution authorization before execution; the agents begin only after yes. Then **The End** (you review/sign the report).
 
 Starting directly with John, Paul or George? They will explain that Ringo is needed to activate and coordinate a campaign, then ask if you still want to continue with that specialist on their own.
 
 ## Two modes
-- **Full campaign:** read → design → review → execute → verify → report.
+- **Full campaign:** read → design → review → approve and save the plan →
+  authorize execution → execute → verify → report.
 - **Plan-only:** if you have no system or environment to test against, Ringo proposes it: you get the approved plan, traceability and run sheets, and the report states that no tests were executed. You can switch to a full campaign later.
 
 ## What you get (`liverpool-work/`)

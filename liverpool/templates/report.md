@@ -7,6 +7,7 @@
 ## 1. Scope and inputs
 - Specification: <file, version, sections in scope>
 - Test plan: <workbook/file, version, approved by/date>
+- Execution authorization: <Authorized / Awaiting authorization (declined or deferred) / Not applicable — Plan only; environment and human response>
 - Content excluded from testing (Exclusions sheet): <count; confirmed by human: yes/no>
 - Environment: <where tests were run>
 - Agent tools used: <from 00_capabilities.md>

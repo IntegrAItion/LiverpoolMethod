@@ -34,7 +34,7 @@ flowchart TD
     end
 
     subgraph S3["PHASE 3 - REVIEW"]
-        G3["GEORGE audits the tests against the FDS<br/>1 reads FDS first, own coverage list<br/>2 spec to tests: completeness<br/>3 tests to spec: correctness<br/>4 checks Exclusions<br/>5 gives each finding a Cause"]
+        G3["GEORGE audits the tests against the FDS<br/>1 reads FDS first, own coverage list<br/>2 spec to tests: completeness<br/>3 tests to spec: correctness<br/>4 checks Exclusions<br/>5 gives each finding a Cause<br/>6 writes initial verdict"]
         FQ{"Open findings?"}
     end
 
@@ -45,6 +45,7 @@ flowchart TD
         CS["Spec: question to the human"]
         RC["George re-checks findings<br/>and updates verdict"]
         LC{"Reconcile loops completed?"}
+        H0{"HUMAN GATE before each loop:<br/>review findings and verdict;<br/>authorize this loop?"}
         HC1{"HUMAN CHECKPOINT after loop 1:<br/>review findings and verdict"}
         HC2{"HUMAN CHECKPOINT after loop 2:<br/>review findings and verdict"}
         HD["Human decides unresolved findings<br/>(no further loops after loop 2)"]
@@ -113,8 +114,10 @@ flowchart TD
     Q -->|no| G3
 
     G3 --> FQ
-    FQ -->|yes| RT
+    FQ -->|yes| H0
     FQ -->|no| GC
+    H0 -->|Yes: authorize one loop| RT
+    H0 -->|No: stop and decide findings| HD --> GC
     RT -->|Test| CT --> RC
     RT -->|Catalogue| CC --> RC
     RT -->|Spec| CS --> RC
@@ -122,13 +125,13 @@ flowchart TD
     LC -->|1 loop| HC1
     LC -->|2 loops| HC2
     HC1 -->|No findings remain| GC
-    HC1 -->|Findings remain; authorize loop 2| RT
+    HC1 -->|Findings remain| H0
     HC1 -->|Human decides to stop| HD --> GC
     HC2 -->|No findings remain| GC
     HC2 -->|Unresolved findings| HD
 
     GC --> GL
-    GL -->|changes requested| RT
+    GL -->|changes requested| H0
     GL -->|approved| MS
     MS -->|PLAN-ONLY| RS --> REP
     MS -->|FULL| EA

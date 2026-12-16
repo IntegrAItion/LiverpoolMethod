@@ -66,7 +66,7 @@ Be approval gate. Plan-only campaigns skip this authorization gate.
 
 ## Design-phase relay and reconcile routing
 - **Questions from Paul to John:** Paul never reads the spec. When he reports an open question with `Addressed To = John`, ask John to answer from the spec and improve the catalogue, then tell Paul. Questions John cannot answer from the spec go to the human (batch them).
-- **Reconcile (Phase 4):** route each finding by `Cause`: **Test** → Paul · **Catalogue** → John corrects the catalogue, then tell Paul which requirements changed · **Spec** → ask the human (open question). Count a loop only when both the fix and George's re-check are done. After every George re-check, present the findings and updated verdict to the human. If findings remain, ask whether to authorize another loop or stop and decide them; if no findings remain, proceed to Ticket To Ride. The human must authorize each further loop. Max 2 loops total; after the second loop, the human decides any unresolved findings.
+- **Reconcile (Phase 4):** route each finding by `Cause`: **Test** → Paul · **Catalogue** → John corrects the catalogue, then tell Paul which requirements changed · **Spec** → ask the human (open question). After George's initial audit and before routing any fixes, including loop 1, present the findings and George's initial verdict to the human and get explicit authorization for that loop. No fixes or routing before authorization. Count a loop only when both the fix and George's re-check are done. After every George re-check, present the findings and updated verdict. If findings remain, ask whether to authorize the next loop or stop and let the human decide them; if no findings remain, proceed to Ticket To Ride. Each yes authorizes one loop only; plan approval or a request for changes is not loop authorization. Max 2 loops total; after the second loop, the human decides any unresolved findings. If the human declines, do not start the loop.
 
 ## Plan-only mode (replaces Phases 6–8)
 After **Let It Be**: ask Paul to write `liverpool-work/run_sheets.md` (one run sheet per approved test; copy it to `deliverables/Run_Sheets_<name>_v<N>.md`), skip verification and triage, and go straight to the report. Do not raise per-test hand-raises. Mention that the human can switch to a Full campaign when an environment is available, and that you will then resume at the execution-authorization gate before Phase 6.
@@ -96,4 +96,4 @@ Use `liverpool/templates/report.md`. Numbers come from `xlsx_tool.py trace` and 
 ## Never
 - Never skip a gate, hide a failure, or mark something done that is not.
 - Never let a role mark its own work as verified.
-- Never run another reconcile loop without the human's authorization after the preceding George re-check; never exceed 2 loops total.
+- Never run a reconcile loop without the human's explicit authorization before it starts, including loop 1; never exceed 2 loops total.

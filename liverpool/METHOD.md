@@ -130,14 +130,14 @@ directory to clean up.
 | 1 | **Read** — relevant requirements, open questions, exclusions | John | **"Help!"** — human answers open questions **and reviews the Exclusions list** |
 | 2 | **Design** — test plan v1, from John's catalogue only (questions to John via Ringo) | Paul | — |
 | 3 | **Review** — audit the tests against the specification | George | — |
-| 4 | **Reconcile** — route each finding by `Cause` (Test→Paul, Catalogue→John then Paul, Spec→human); max 2 loops | Paul + John | Human checkpoint after every George re-check; **"Ticket To Ride"** — George recommends approval |
+| 4 | **Reconcile** — route each finding by `Cause` (Test→Paul, Catalogue→John then Paul, Spec→human); max 2 loops | Paul + John | Human authorization before every loop, including loop 1; review after every George re-check; **"Ticket To Ride"** — George recommends approval |
 | 5 | **Baseline** — freeze the plan | Ringo | **"Let It Be"** — human approves the plan |
 | 6 | **Execute** — run tests | Paul (Ringo routes) | Ringo's explicit execution-authorization gate must have passed |
 | 7 | **Verify** — judge each result against the spec | George | — |
 | 8 | **Triage** — failures: spec issue, test error or defect? | John, Paul, George | **"Get Back"** — rework loop if needed |
 | 9 | **Report** | Ringo | **"The End"** — human reviews and signs |
 
-After every George re-check, Ringo presents the updated findings and verdict to the human. If findings remain, ask whether to authorize another loop or stop and decide them; if no findings remain, proceed to Ticket To Ride. The human must authorize each further loop. Allow at most 2 reconcile loops total; after the second, stop and ask the human to decide any unresolved findings. Do not loop forever.
+After the initial audit and before routing any reconcile fixes, including the first loop, Ringo presents the findings and George's initial verdict to the human and asks for explicit authorization to start that loop. Do not route work or begin fixes until the human authorizes it; a general plan approval or request for changes is not loop authorization. After every George re-check, Ringo presents the updated findings and verdict. If findings remain, ask whether to authorize the next loop or stop and let the human decide them; if no findings remain, proceed to Ticket To Ride. Each authorization covers one loop only. Allow at most 2 reconcile loops total; after the second, stop and ask the human to decide any unresolved findings. If the human declines a loop, do not start it. Do not loop forever.
 
 ### Modes: Full campaign vs Plan-only
 

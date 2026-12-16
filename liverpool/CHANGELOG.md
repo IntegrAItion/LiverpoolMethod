@@ -22,7 +22,7 @@ First pre-release (VS Code edition).
 - George audits the tests against the specification in both directions and verifies every result.
 - Findings carry a **Cause** (Test, Catalogue, Spec, System) and are routed accordingly.
 - Previous working workbook versions are archived under `liverpool-work/old/` when a new version is created.
-- The human reviews George's findings after every reconcile re-check and authorizes any further loop.
+- The human reviews findings and authorizes every reconcile loop before it starts, including the first; updated findings are reviewed after each re-check.
 - Execution is "try first, ask just in time" with a standard hand-raise format.
 - **Plan-only mode** for projects with no system to test against (run sheets instead of execution).
 - Spreadsheet helper `liverpool/tools/xlsx_tool.py` (build, dump, set, trace, inspect).

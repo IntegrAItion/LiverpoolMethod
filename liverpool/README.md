@@ -13,7 +13,7 @@ Domain-agnostic: no training needed. You give context in one short file.
 
 See `ABOUT.md` for what this is and why it is built this way, and `FILES.md` for a guide to every file in the pack.
 
-## Install (2 minutes)
+## Install for GitHub Copilot (VS Code)
 1. Copy into the target project root: `../AGENTS.md` (renamed to `AGENTS.md` at that root), this `liverpool/` folder and `../.github/agents/`.
 2. `pip install openpyxl` (for the Excel helper).
 3. Put your FDS in the project (or know its path).
@@ -26,6 +26,42 @@ See `ABOUT.md` for what this is and why it is built this way, and `FILES.md` for
 4. Follow the gates: **Help!** (answer open questions and review what John excluded) → **Ticket To Ride** (plan reviewed) → **Let It Be** (you approve the plan). In Full campaigns, Ringo saves the plan deliverable and asks for explicit execution authorization before execution; the agents begin only after yes. Then **The End** (you review/sign the report).
 
 Starting directly with John, Paul or George? They will explain that Ringo is needed to activate and coordinate a campaign, then ask if you still want to continue with that specialist on their own.
+
+## Using this package with Claude or Codex
+
+The Liverpool Method is a package of Markdown instructions and templates, not a GitHub Copilot-only engine. The shared method lives in `METHOD.md`; the role instructions live in `agents/`; and the workspace integration instruction is `../AGENTS.md`. The `../.github/agents/` files are only GitHub Copilot custom-agent adapters.
+
+Before starting, copy `../AGENTS.md` and this `liverpool/` folder into the project. Keep the FDS and generated `liverpool-work/` inside that project whenever possible.
+
+### Claude
+
+Use Claude as the host application or coding agent, not as an assumed implementation of the GitHub Copilot custom-agent format:
+
+1. Make `../AGENTS.md`, `METHOD.md` and `agents/ringo.md` available to Claude through the project's instructions or workspace context.
+2. If Claude supports skills or reusable instructions in your host, use `../skill_package/SKILL.md` as the skill entry point and include its `references/`, `templates/`, `examples/`, `LICENSE` and `NOTICE` files. Confirm the host's skill format and detected permissions before relying on it.
+3. Start with: *"Read ../AGENTS.md and start a Liverpool campaign for <FDS path or content>. Follow liverpool/METHOD.md and liverpool/agents/ringo.md."*
+4. Ask Claude to operate as Ringo and perform John, Paul or George in separate conversations or isolated sessions when the host supports that. If it cannot isolate roles, do not describe the result as an independent George audit or verified result.
+
+Use Claude's normal project, workspace or skill mechanism according to the host you run. Do not copy `.github/agents/` and assume Claude will recognize its Copilot frontmatter or handoff configuration.
+
+### Codex
+
+Codex can use the repository instructions directly:
+
+1. Keep `../AGENTS.md` at the repository root and keep this `liverpool/` folder in the repository.
+2. Start Codex from the repository and say: *"Start a Liverpool campaign for <FDS path or content>. Follow AGENTS.md, liverpool/METHOD.md and liverpool/agents/ringo.md."*
+3. If your Codex host supports separate sessions or subagents, use a fresh session for George and provide only the FDS and `liverpool-work/` campaign files. Do not give George the chat history or the reasoning of John, Paul or Ringo.
+4. If separate sessions are not available, prepare a handoff for George and a human or independent agent to review in a fresh context. State the limitation plainly in `liverpool-work/george_verdict.md` and the final report.
+
+`../.github/agents/` is not required for Codex. It should be copied only when GitHub Copilot custom-agent discovery is desired.
+
+### Common host limitations
+
+- Ringo, John, Paul and George are role instructions, not guaranteed separate AI processes.
+- Only a genuinely isolated reviewer should set George's verification result or be described as independent.
+- Available tools vary by host. Copilot, Claude and Codex may differ in file access, terminal access, Excel support, browser/database access and subagent isolation.
+- The workflow is supervised and instruction-based. It does not enforce gates or audit separation by software.
+- Execution still requires an approved plan, a separate explicit execution authorization, and an appropriate named environment.
 
 ## Two modes
 - **Full campaign:** read → design → review → approve and save the plan → authorize execution → execute → verify → report.

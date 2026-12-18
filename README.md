@@ -3,11 +3,7 @@
 ﻿LiverpoolMethod
 A prompt-and-file-driven, four-agent workflow that turns specifications into traceable test plans, executed tests and documented results.
 
-<<<<<<< HEAD
 # The Liverpool Method — v1.0.0
-=======
-# The Liverpool Method — v1.0.0 (VS Code edition)
->>>>>>> e4e27b9b1e7004b95718f23dac47b8821ac13a91
 
 Four AI agents that turn a specification (FDS) into a reviewed test plan, execute it, and document the results.
 

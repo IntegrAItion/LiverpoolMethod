@@ -1,4 +1,4 @@
-# The Liverpool Method — v0.0.1 (VS Code edition)
+# The Liverpool Method — v1.0.0
 
 Four AI agents that turn a specification (FDS) into a reviewed test plan, execute it, and document the results.
 

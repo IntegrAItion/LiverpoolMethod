@@ -2,7 +2,7 @@
 
 **Four AI agents that turn a specification into a tested, documented result.**
 
-If you work with functional design specifications (FDS) and spend your days reading them, writing test plans, executing tests and documenting results, the Liverpool Method gives you a repeatable, team-based process you can install in minutes. It is not a new model or a platform. It is a pack of agent definitions, templates and rules that works with the AI assistant you already use, starting with GitHub Copilot in VS Code.
+If you work with functional design specifications (FDS) and spend your days reading them, writing test plans, executing tests and documenting results, the Liverpool Method gives you a repeatable, team-based process you can install in minutes. It is not a new model or a platform. It is a pack of agent definitions, templates and rules that works with AI assistants that support project instructions and file/tool access.
 
 **Important:** this is a lightweight, prompt-and-file-driven workflow, not an enforced orchestration engine. Ringo coordinates the phases, the shared workbook carries the campaign data, and the agent rules protect role separation and independence. However, behavior depends on the agents following the instructions correctly; VS Code subagent isolation and handoffs are not a software-level guarantee. Liverpool is designed for a supervised human process with clear gates, not for unattended or fully deterministic execution.
 
@@ -38,9 +38,9 @@ If you work with functional design specifications (FDS) and spend your days read
 
 ## What is in the pack
 
-The agent files, the VS Code adapters, the shared rules, the templates, a spreadsheet helper, a flow diagram and a changelog. See `README.md` to install and use it, and `guides/method_flow.mermaid` for the whole flow.
+The agent files, platform adapters, the shared rules, the templates, a spreadsheet helper, a flow diagram and a changelog. See `README.md` to install and use it, and `guides/method_flow.mermaid` for the whole flow.
 
 ## License and contact
 
 Free to use, modify and redistribute under the Apache 2.0 license, including commercially (see `LICENSE` and `NOTICE`).
-This is a pre-release (version 0.0.1). Questions and feedback: **integraitionai@gmail.com**
+This is version 1.0.0. Questions and feedback: **integraitionai@gmail.com**
